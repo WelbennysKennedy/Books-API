@@ -6,7 +6,7 @@ It covers the full CRUD flow, pagination, UUID lookup and CSV import, with a sma
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![SQLModel](https://img.shields.io/badge/SQLModel-FF6B6B)
+![SQLModel](https://img.shields.io/badge/SQLModel-FF6B6B-red)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
