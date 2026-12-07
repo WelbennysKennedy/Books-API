@@ -1,150 +1,166 @@
-# API de Livros
+# Books API
 
-![Capa Gemini](img/Gemini_Generated_Image_jd0emjd0emjd0emj.png)
+A REST API to manage a book catalog, built with Python and FastAPI.
 
-## Visão Geral
+It covers the full CRUD flow, pagination, UUID lookup and CSV import, with a small CLI client to test the API without Postman.
 
-API de Livros é um projeto backend em Python que oferece endpoints REST para gerenciar um catálogo de livros. O sistema utiliza FastAPI para a API, SQLModel/SQLite para persistência de dados e um cliente Python interativo para testar operações CRUD e importação de um arquivo CSV.
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![SQLModel](https://img.shields.io/badge/SQLModel-FF6B6B)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-![Arquitetura de Software](img/arquitetuta%20de%20software.png)
+## What it does
 
-## Arquitetura do Projeto
+* List books with pagination
+* Get a book by UUID
+* Create a book with POST
+* Update a book with PUT, full update
+* Update a book with PATCH, partial update
+* Delete a book
+* Import books from a CSV file
+* Interactive API docs with Swagger UI at `/docs`
 
-O projeto segue uma arquitetura modular com separação clara entre:
+## Tech stack
 
-- `api/`: implementação da aplicação FastAPI.
-- `api/routers/`: rotas e controladores HTTP.
-- `api/models.py`: definição dos modelos de dados SQLModel e Pydantic.
-- `api/database.py`: conexão com SQLite e sessão de banco de dados.
-- `cliente/cliente.py`: cliente de linha de comando para consumir os endpoints.
-- `livros.csv`: arquivo de importação de dados para popular o catálogo.
+* Python
+* FastAPI
+* Uvicorn
+* SQLModel
+* SQLAlchemy
+* Pydantic
+* SQLite
+* Requests, for the CLI client
 
-A inicialização da aplicação cria tabelas automaticamente usando o ciclo de vida do FastAPI (`lifespan`) antes de aceitar requisições.
+## Architecture
 
-## Funcionalidades Principais
+The project is modular, with a clear separation of concerns:
 
-- Listar livros paginados.
-- Buscar livro por UUID.
-- Inserir novo livro.
-- Atualizar livro completo via PUT.
-- Atualizar livro parcialmente via PATCH.
-- Excluir livro.
-- Importar dados de livros a partir de um CSV sem precisar acessar a API manualmente.
+* `api/` FastAPI application
+* `api/routers/` HTTP routes and controllers
+* `api/models.py` SQLModel and Pydantic models
+* `api/database.py` SQLite connection and session
+* `cliente/cliente.py` CLI client to consume the endpoints
+* `livros.csv` sample data to populate the catalog
 
-## Tecnologias Utilizadas
+On startup, FastAPI creates the tables automatically using `lifespan` before accepting requests.
 
-- Python 3.14
-- FastAPI
-- Uvicorn
-- SQLModel
-- SQLAlchemy
-- SQLite
-- Requests
-- Pydantic
-- CSV
+## API endpoints
 
-## Dependências
+Base path: `/livros`
 
-O projeto possui duas listas de dependências:
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/livros/?page=1` | List books, paginated |
+| GET | `/livros/{livro_id}` | Get a book by UUID |
+| POST | `/livros/` | Create a new book |
+| PUT | `/livros/{livro_id}` | Update a book, full update |
+| PATCH | `/livros/{livro_id}` | Update a book, partial update |
+| DELETE | `/livros/{livro_id}` | Delete a book |
 
-- `requirements.txt` — dependências do ambiente principal.
-- `modulo3/projeto_livros/requirements.txt` — dependências do subprojeto de exemplo.
+Interactive docs: `http://127.0.0.1:8000/docs`
 
-Para instalar as dependências do projeto principal, use:
+## How to run
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/WelbennysKennedy/Books-API.git
+cd Books-API
 ```
 
-## Como Executar
+### 2. Create a virtual environment
 
-1. Abra o terminal na raiz do projeto `C:\Users\Fujitsu\Documents\API Livros`.
-2. Ative o ambiente virtual:
+```bash
+python -m venv venv
+```
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+Activate it:
+
+```bash
+# macOS / Linux
+source venv/bin/activate
+
+# Windows PowerShell
 .\venv\Scripts\Activate.ps1
 ```
 
-3. Inicie o servidor FastAPI:
+### 3. Install dependencies
 
-```powershell
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Start the API
+
+```bash
 python -m uvicorn modulo3.projeto_livros.api.main:app --reload --port 8000
 ```
 
-4. Com o servidor rodando, execute o cliente em outro terminal:
+The API will be available at `http://127.0.0.1:8000` and the docs at `http://127.0.0.1:8000/docs`.
 
-```powershell
-python .\modulo3\projeto_livros\cliente\cliente.py
+### 5. Test with the CLI client
+
+In another terminal, with the server running:
+
+```bash
+python modulo3/projeto_livros/cliente/cliente.py
 ```
 
-5. No cliente, escolha a opção `7` para importar o arquivo CSV e informe o caminho:
+In the menu, choose option `7` to import the CSV file and use this path:
 
-```text
-modulo3\projeto_livros\livros.csv
+```
+modulo3/projeto_livros/livros.csv
 ```
 
-## Endpoints Disponíveis
+## CSV format
 
-A API expõe os seguintes endpoints sob `/livros`:
+The CSV file uses `;` as separator:
 
-- `GET /livros/?page={n}` — lista livros com paginação.
-- `GET /livros/{livro_id}` — busca um livro por UUID.
-- `POST /livros/` — adiciona um novo livro.
-- `PUT /livros/{livro_id}` — atualiza um livro por completo.
-- `PATCH /livros/{livro_id}` — atualiza campos parciais do livro.
-- `DELETE /livros/{livro_id}` — remove um livro.
-
-## Estrutura de Arquivos
-
-```text
-API Livros/
-├─ img/
-│  ├─ Gemini_Generated_Image_jd0emjd0emjd0emj.png
-│  ├─ arquitetuta de software.png
-│  ├─ Screenshot ...
-├─ modulo3/
-│  ├─ projeto_livros/
-│  │  ├─ api/
-│  │  │  ├─ __init__.py
-│  │  │  ├─ main.py
-│  │  │  ├─ database.py
-│  │  │  ├─ models.py
-│  │  │  ├─ routers/
-│  │  │  │  ├─ livros_router.py
-│  │  ├─ cliente/
-│  │  │  ├─ cliente.py
-│  │  ├─ livros.csv
-├─ requirements.txt
-├─ README.md
-├─ venv/
 ```
-
-## Sobre o Cliente
-
-O `cliente.py` é um cliente de linha de comando que consome a API localmente em `http://127.0.0.1:8000`. Ele oferece um menu interativo para:
-
-- listar livros paginados;
-- buscar um livro por UUID;
-- adicionar, atualizar e excluir livros;
-- importar um lote de registros a partir de um arquivo CSV.
-
-### Formato do CSV
-
-O arquivo `livros.csv` deve ter colunas separadas por ponto e vírgula:
-
-```csv
 autor;titulo;editora;ano
 ```
 
-## Recomendações
+## Project structure
 
-- Execute o servidor primeiro, depois o cliente.
-- Use o caminho relativo `modulo3\projeto_livros\livros.csv` quando solicitar o arquivo no cliente.
-- Se desejar, acesse a documentação interativa em `http://127.0.0.1:8000/docs`.
+```
+Books-API/
+  modulo3/
+    projeto_livros/
+      api/
+        main.py
+        database.py
+        models.py
+        routers/
+          livros_router.py
+      cliente/
+        cliente.py
+      livros.csv
+  requirements.txt
+  README.md
+```
 
-## Observações Finais
+## What I learned
 
-Este projeto demonstra um backend leve e produtivo usando FastAPI e SQLModel, acompanhado de um cliente Python para operações automáticas e de testes via importação CSV. A README foi criada com foco em clareza, arquitetura e execução prática.
+* How to structure a FastAPI project with routers, models and database session
+* How to model data with SQLModel and validate input with Pydantic
+* How to build a complete CRUD API with pagination and UUIDs
+* How to consume a REST API from a Python CLI client
+* How to import data from CSV into a database through an API
+
+## Next steps
+
+* Add automated tests with pytest
+* Add Docker support
+* Migrate the database to PostgreSQL
+* Add authentication with JWT
+
+## Author
+
+**Welbennys Kenedy**
+Backend Developer, Python and FastAPI, based in Lisbon, Portugal
+[LinkedIn](https://www.linkedin.com/in/welbennys-kenedy) | [Portfolio](https://wekdev.com) | [GitHub](https://github.com/WelbennysKennedy)
+
+## License
+
+MIT
